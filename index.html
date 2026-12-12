@@ -58,12 +58,17 @@
         <label class="btn">Import CSV<input id="import-file" type="file" accept=".csv,text/csv,text/plain" hidden></label>
         <button id="export">Export CSV</button>
         <button id="clear-all" class="danger">Delete all</button>
-        <input id="filter" type="search" placeholder="Filter list…" autocomplete="off">
       </div>
       <p id="setup-msg" class="muted"></p>
 
       <h2><span id="total">0</span> sentences</h2>
+      <div class="find-row">
+        <input id="filter" type="search" placeholder="Find a sentence to edit…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <span id="filter-info" class="muted"></span>
+      </div>
+      <div class="pager" hidden><button data-go="prev">‹ Previous</button><span class="page-info muted"></span><button data-go="next">Next ›</button></div>
       <ul id="sentence-list" class="sentences"></ul>
+      <div class="pager" hidden><button data-go="prev">‹ Previous</button><span class="page-info muted"></span><button data-go="next">Next ›</button></div>
     </section>
   </main>
 

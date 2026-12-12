@@ -134,28 +134,55 @@ $('add-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const input = $('new-sentence');
   const { added } = addSentences([input.value]);
-  if (added) { input.value = ''; renderSetup(); toast('Added'); }
+  if (added) { input.value = ''; page = 1; renderSetup(); toast('Added'); }
   else if (input.value.trim()) toast('Already in the list');
   input.focus();
 });
 
-$('filter').addEventListener('input', renderSetup);
+const PAGE_SIZE = 25;
+let page = 1;
+
+$('filter').addEventListener('input', () => { page = 1; renderSetup(); });
+document.querySelectorAll('.pager').forEach((p) => p.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  page += b.dataset.go === 'next' ? 1 : -1;
+  renderSetup();
+  $('sentence-list').scrollIntoView({ block: 'nearest' });
+}));
 
 function renderSetup() {
   $('total').textContent = sentences.length;
   const f = $('filter').value.trim().toLowerCase();
+  // Newest first, so what was just typed is at the top.
+  const shown = [];
+  for (let i = sentences.length - 1; i >= 0; i--) {
+    if (!f || sentences[i].toLowerCase().includes(f)) shown.push(i);
+  }
+  const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
+  page = Math.min(Math.max(1, page), pages);
+  const start = (page - 1) * PAGE_SIZE;
+  const slice = shown.slice(start, start + PAGE_SIZE);
+
   const ul = $('sentence-list'); ul.innerHTML = '';
   const frag = document.createDocumentFragment();
-  // Newest first, so what was just typed is at the top.
-  for (let i = sentences.length - 1; i >= 0; i--) {
-    const s = sentences[i];
-    if (f && !s.toLowerCase().includes(f)) continue;
+  for (const i of slice) {
     const li = document.createElement('li');
     li.dataset.i = i;
-    li.innerHTML = `<span class="text">${esc(s)}</span><button data-act="edit">Edit</button><button data-act="del" class="danger">Delete</button>`;
+    li.innerHTML = `<span class="text">${esc(sentences[i])}</span><button data-act="edit">Edit</button><button data-act="del" class="danger">Delete</button>`;
     frag.appendChild(li);
   }
   ul.appendChild(frag);
+
+  $('filter-info').textContent = f
+    ? (shown.length ? `${shown.length} match${shown.length === 1 ? '' : 'es'}` : 'No sentences match')
+    : '';
+  const info = shown.length ? `Showing ${start + 1}–${start + slice.length} of ${shown.length} · Page ${page} of ${pages}` : '';
+  document.querySelectorAll('.pager').forEach((p) => {
+    p.hidden = pages < 2;
+    p.querySelector('.page-info').textContent = info;
+    p.querySelector('[data-go=prev]').disabled = page <= 1;
+    p.querySelector('[data-go=next]').disabled = page >= pages;
+  });
 }
 
 $('sentence-list').addEventListener('click', (e) => {
