@@ -1,9 +1,10 @@
 /* Offline support: keeps a copy of the app's files so it opens without
    internet once installed. Shows the saved copy straight away and quietly
    fetches any newer version for next time. Bump VERSION when files change. */
-const VERSION = 'joy-word-search-v5';
+const VERSION = 'joy-word-search-v6';
 const FILES = ['./', './index.html', './app.js', './style.css', './manifest.webmanifest',
-  './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
+  './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
+  './vendor/typo.js', './vendor/dictionaries/en_GB/en_GB.aff', './vendor/dictionaries/en_GB/en_GB.dic'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

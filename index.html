@@ -74,7 +74,20 @@
     </section>
   </main>
 
+  <dialog id="spell-dialog">
+    <h2 id="spell-title">Possible spelling mistakes</h2>
+    <p id="spell-sentence" class="spell-sentence"></p>
+    <p class="muted small">Tap a suggestion to use it.</p>
+    <ul id="spell-words" class="spell-words"></ul>
+    <div class="spell-actions">
+      <button type="button" id="spell-fix">Fix it myself</button>
+      <button type="button" id="spell-learn"></button>
+      <button type="button" id="spell-go" class="primary"></button>
+    </div>
+  </dialog>
+
   <div id="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/typo.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

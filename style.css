@@ -58,3 +58,15 @@ main { padding: 20px; max-width: 1400px; margin: 0 auto; }
 .pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; }
 .pager[hidden] { display: none; }
 .pager button:disabled { opacity: .4; cursor: default; }
+dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); max-width: 560px; width: calc(100% - 32px); padding: 20px; }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+dialog h2 { margin-bottom: 10px; }
+.spell-sentence { font-size: 1.1rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+.spell-sentence mark { background: none; color: var(--danger); text-decoration: underline wavy var(--danger); }
+.small { font-size: .85rem; margin: 0 0 8px; }
+.spell-words { list-style: none; padding: 0; margin: 0 0 16px; }
+.spell-words li { padding: 6px 0; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spell-words .bad { color: var(--danger); font-weight: 600; min-width: 90px; }
+.sug { padding: 4px 10px; font-size: .9rem; }
+.spell-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
