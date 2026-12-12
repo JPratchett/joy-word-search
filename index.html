@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joy Word Search</title>
+  <meta name="theme-color" content="#6b3fa0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="app-name">Joy Word Search</h1>
+    <nav>
+      <button class="tab active" data-tab="search">Search</button>
+      <button class="tab" data-tab="setup">Setup</button>
+    </nav>
+    <button id="install" class="install" hidden>Install app</button>
+  </header>
+
+  <main>
+    <!-- SEARCH -->
+    <section id="search" class="panel active">
+      <div class="search-bar">
+        <input id="q" type="search" placeholder="Type letters to find…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <span id="count" class="muted"></span>
+      </div>
+      <div class="columns">
+        <div class="col">
+          <div class="col-head">
+            <h2>Sentences</h2>
+            <button class="copy-all" data-list="bold">Copy whole list</button>
+          </div>
+          <ol id="list-bold" class="results"></ol>
+        </div>
+        <div class="col">
+          <div class="col-head">
+            <h2>Blanked</h2>
+            <button class="copy-all" data-list="blank">Copy whole list</button>
+          </div>
+          <ol id="list-blank" class="results"></ol>
+        </div>
+      </div>
+      <p id="empty-hint" class="muted center"></p>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup" class="panel">
+      <form id="add-form" class="add-row">
+        <input id="new-sentence" type="text" placeholder="Type a sentence and press Enter" autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+
+      <div class="tools">
+        <label class="btn">Import CSV<input id="import-file" type="file" accept=".csv,text/csv,text/plain" hidden></label>
+        <button id="export">Export CSV</button>
+        <button id="clear-all" class="danger">Delete all</button>
+        <input id="filter" type="search" placeholder="Filter list…" autocomplete="off">
+      </div>
+      <p id="setup-msg" class="muted"></p>
+
+      <h2><span id="total">0</span> sentences</h2>
+      <ul id="sentence-list" class="sentences"></ul>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#6b3fa0"/>
+  <text x="225" y="265" font-family="Helvetica, Arial, sans-serif" font-size="190" font-weight="700" fill="#ffffff" text-anchor="middle">J<tspan fill="#f7c948">_</tspan>y</text>
+  <circle cx="380" cy="380" r="58" fill="none" stroke="#ffffff" stroke-width="22"/>
+  <line x1="420" y1="420" x2="462" y2="462" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+</svg>
