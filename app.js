@@ -165,7 +165,7 @@ $('sentence-list').addEventListener('click', (e) => {
     if (!confirm(`Delete this sentence?\n\n${sentences[i]}`)) return;
     sentences.splice(i, 1); save(); renderSetup();
   } else if (b.dataset.act === 'edit') {
-    li.innerHTML = `<input type="text"><button data-act="save">Save</button><button data-act="cancel">Cancel</button>`;
+    li.innerHTML = `<input type="text" spellcheck="true" autocorrect="on" autocapitalize="sentences"><button data-act="save">Save</button><button data-act="cancel">Cancel</button>`;
     const inp = li.querySelector('input'); inp.value = sentences[i]; inp.focus();
     inp.addEventListener('keydown', (ev) => {
       if (ev.key === 'Enter') li.querySelector('[data-act=save]').click();
