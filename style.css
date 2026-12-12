@@ -29,7 +29,7 @@ main { padding: 20px; max-width: 1400px; margin: 0 auto; }
 .search-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 #q { flex: 1; font-size: 1.4rem; padding: 12px 16px; }
 .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 760px) { .columns { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .columns { grid-template-columns: 1fr; } }
 .col { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; min-width: 0; }
 .col-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .results { margin: 0; padding: 0; list-style: none; }
