@@ -2,6 +2,7 @@
 
 /* ---------- storage ---------- */
 const KEY = 'joyWordSearch.sentences';
+const PAGE_SIZE = 25; // sentences per page, on both tabs
 let sentences = load();
 
 function load() {
@@ -78,6 +79,7 @@ function runSearch() {
     $('empty-hint').textContent = sentences.length
       ? `${sentences.length} sentences ready. Type some letters to search.`
       : 'No sentences yet. Add some on the Setup tab.';
+    renderResults();
     return;
   }
   const re = new RegExp(reEsc(q), 'gi');
@@ -97,14 +99,46 @@ function runSearch() {
 
   $('count').textContent = `${current.length} found`;
   $('empty-hint').textContent = current.length ? '' : `No sentences contain “${q}”.`;
+  searchPage = 1;
+  renderResults();
+}
+
+let searchPage = 1;
+
+function renderResults() {
+  const listB = $('list-bold'), listU = $('list-blank');
+  listB.innerHTML = ''; listU.innerHTML = '';
+  const pages = Math.max(1, Math.ceil(current.length / PAGE_SIZE));
+  searchPage = Math.min(Math.max(1, searchPage), pages);
+  const start = (searchPage - 1) * PAGE_SIZE;
+  const end = Math.min(start + PAGE_SIZE, current.length);
 
   const fragB = document.createDocumentFragment(), fragU = document.createDocumentFragment();
-  current.forEach((r, i) => {
+  for (let i = start; i < end; i++) {
+    const r = current[i];
     fragB.appendChild(row(`<span class="text">${r.boldHtml}</span>`, i, 'bold'));
     fragU.appendChild(row(`<span class="text blank">${esc(r.blank)}</span>`, i, 'blank'));
-  });
+  }
   listB.appendChild(fragB); listU.appendChild(fragU);
+
+  const info = current.length ? `Showing ${start + 1}–${end} of ${current.length} · Page ${searchPage} of ${pages}` : '';
+  document.querySelectorAll('#search .pager').forEach((p) => {
+    p.hidden = pages < 2;
+    p.querySelector('.page-info').textContent = info;
+    p.querySelector('[data-go=prev]').disabled = searchPage <= 1;
+    p.querySelector('[data-go=next]').disabled = searchPage >= pages;
+  });
+  document.querySelectorAll('.copy-all').forEach((b) => {
+    b.textContent = current.length > PAGE_SIZE ? `Copy whole list (${current.length})` : 'Copy whole list';
+  });
 }
+
+document.querySelectorAll('#search .pager').forEach((p) => p.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  searchPage += b.dataset.go === 'next' ? 1 : -1;
+  renderResults();
+  $('q').scrollIntoView({ block: 'nearest' });
+}));
 
 function row(inner, i, kind) {
   const li = document.createElement('li');
@@ -139,11 +173,10 @@ $('add-form').addEventListener('submit', (e) => {
   input.focus();
 });
 
-const PAGE_SIZE = 25;
 let page = 1;
 
 $('filter').addEventListener('input', () => { page = 1; renderSetup(); });
-document.querySelectorAll('.pager').forEach((p) => p.addEventListener('click', (e) => {
+document.querySelectorAll('#setup .pager').forEach((p) => p.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   page += b.dataset.go === 'next' ? 1 : -1;
   renderSetup();
@@ -177,7 +210,7 @@ function renderSetup() {
     ? (shown.length ? `${shown.length} match${shown.length === 1 ? '' : 'es'}` : 'No sentences match')
     : '';
   const info = shown.length ? `Showing ${start + 1}–${start + slice.length} of ${shown.length} · Page ${page} of ${pages}` : '';
-  document.querySelectorAll('.pager').forEach((p) => {
+  document.querySelectorAll('#setup .pager').forEach((p) => {
     p.hidden = pages < 2;
     p.querySelector('.page-info').textContent = info;
     p.querySelector('[data-go=prev]').disabled = page <= 1;
